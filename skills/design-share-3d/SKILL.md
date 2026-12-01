@@ -8,6 +8,9 @@ metadata:
 
 # Review and share a 3D concept
 
+Read the [project contract](project-contract.json) for required phase links and
+project adapter evidence. Phase links are procedural, not package-install edges.
+
 Use after [CAD](../enclosure-cad/SKILL.md) and the applicable
 [verification gates](../enclosure-verify/SKILL.md). This skill supplies no portal,
 renderer, hosting credentials or permission to publish.

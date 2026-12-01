@@ -4,6 +4,17 @@ Five optional, independently loadable engineering skills for taking measured
 hardware through enclosure design, assembly, verification and reviewable sharing.
 Install the complete repository at an immutable commit; do not copy a single
 skill directory without its declared sibling/reference dependencies.
+Required phase relationships and project adapter evidence live in each skill's
+linked `project-contract.json`. These local phase links do not create circular
+package-install dependencies; only the applicable phase should be loaded, and
+its mandatory checks still apply.
+
+CI validates the marketplace manifests using a separate pinned checkout of
+`agent-skills-exchange/briar-harness` at
+`39565f41e7743f64b3216106eabf9f7894aaf215` (GPL-3.0-or-later).
+Run `python3 -I scripts/validate-marketplace.py ../marketplace-validation`
+with that checkout alongside this collection. The adapter verifies the imported
+code/schema hashes before use; upstream code and skills are not copied.
 
 | Skill | Responsibility |
 | --- | --- |

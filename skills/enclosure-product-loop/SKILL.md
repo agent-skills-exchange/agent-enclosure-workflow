@@ -8,6 +8,9 @@ metadata:
 
 # Enclosure product loop
 
+Read the [project contract](project-contract.json) for required phase links and
+project adapter evidence. Phase links are procedural, not package-install edges.
+
 Use this phase index to coordinate enclosure work; sibling skills own the depth.
 Load only the phase needed, not the entire collection as always-loaded policy.
 The host's authority, safety and project approval rules remain in force.

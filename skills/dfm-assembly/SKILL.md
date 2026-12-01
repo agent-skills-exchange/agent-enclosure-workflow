@@ -8,6 +8,9 @@ metadata:
 
 # Enclosure assembly and manufacture
 
+Read the [project contract](project-contract.json) for required phase links and
+project adapter evidence. Phase links are procedural, not package-install edges.
+
 Use with [enclosure-cad](../enclosure-cad/SKILL.md) and the
 [verification gates](../enclosure-verify/SKILL.md).
 
