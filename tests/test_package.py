@@ -13,6 +13,13 @@ NAMES = {
     "enclosure-product-loop", "enclosure-cad", "dfm-assembly",
     "enclosure-verify", "design-share-3d",
 }
+PHASES = {
+    "enclosure-product-loop": {"enclosure-cad", "dfm-assembly", "enclosure-verify", "design-share-3d"},
+    "enclosure-cad": {"enclosure-product-loop", "dfm-assembly", "enclosure-verify"},
+    "dfm-assembly": {"enclosure-cad", "enclosure-verify"},
+    "enclosure-verify": {"enclosure-product-loop", "design-share-3d"},
+    "design-share-3d": {"enclosure-cad", "enclosure-verify"},
+}
 GATES = {
     "spec-fit", "dual-source-position", "handedness", "fit-registration",
     "no-interpenetrate", "passage-wall-clamp", "io-apertures-flush",
@@ -93,23 +100,29 @@ def validate(root):
         manifest = load_json(manifest_path)
         if manifest["schema_version"] != 1 or manifest["features"] != ["guidance"]:
             raise ValueError("unsupported runtime claim")
-        for key in ("hosts", "software", "network", "credentials", "lockfiles"):
+        for key in ("hosts", "software", "skills", "network", "credentials", "lockfiles"):
             if manifest[key]:
                 raise ValueError("unreviewed execution dependency")
-        if manifest["project_adapter_contract"]["bundled"] is not False:
+        project_path = skill.parent / "project-contract.json"
+        project = load_json(project_path)
+        if project["project_adapter_contract"]["bundled"] is not False:
             raise ValueError("unbundled checker advertised as bundled")
-        for target in manifest["references"]:
-            confined(root, manifest_path, target)
-        adapter = manifest["project_adapter_contract"]
-        confined(root, manifest_path, adapter["path"])
+        for target in project["references"]:
+            confined(root, project_path, target)
+        adapter = project["project_adapter_contract"]
+        confined(root, project_path, adapter["path"])
         if "blocks" not in adapter["required_for"]:
             raise ValueError("missing fail-closed adapter requirement")
-        for sibling in manifest["skills"]:
-            target = confined(root, manifest_path, sibling["path"])
+        if {item["name"] for item in project["phase_links"]} != PHASES[name]:
+            raise ValueError("changed procedural phase relationships")
+        for sibling in project["phase_links"]:
+            target = confined(root, project_path, sibling["path"])
             if sibling["name"] not in NAMES or target.parent.name != sibling["name"]:
                 raise ValueError("wrong sibling owner")
             if sibling["source"] != "same-repository":
                 raise ValueError("unpinned external skill")
+            if sibling["applies_to"] != ["guidance"] or sibling["activation"] != "only when the linked phase is needed":
+                raise ValueError("changed phase activation")
     matrix = (root / "skills/enclosure-verify/reference.md").read_text()
     rows = set(re.findall(r"^\| ([a-z][a-z-]*) \|", matrix, re.M))
     if rows != GATES:
@@ -192,13 +205,26 @@ class PackageTests(unittest.TestCase):
             validate(self.root)
 
     def test_adapter_cannot_claim_bundled(self):
-        self.mutate("skills/enclosure-cad/dependencies.json", '"bundled": false', '"bundled": true')
+        self.mutate("skills/enclosure-cad/project-contract.json", '"bundled": false', '"bundled": true')
         with self.assertRaises(ValueError):
             validate(self.root)
 
     def test_missing_required_gate_rejected(self):
         self.mutate("skills/enclosure-verify/reference.md", "| handedness |", "| omitted |")
         with self.assertRaises(ValueError):
+            validate(self.root)
+
+    def test_missing_phase_relationship_rejected(self):
+        path = self.root / "skills/enclosure-cad/project-contract.json"
+        project = load_json(path)
+        project["phase_links"].pop()
+        path.write_text(json.dumps(project))
+        with self.assertRaises(ValueError):
+            validate(self.root)
+
+    def test_missing_project_contract_rejected(self):
+        (self.root / "skills/enclosure-cad/project-contract.json").unlink()
+        with self.assertRaises((ValueError, OSError)):
             validate(self.root)
 
     def test_mic_network_credentials_not_implicitly_added(self):
@@ -230,8 +256,11 @@ class PackageTests(unittest.TestCase):
         self.assertIn("contents: read", workflow)
         self.assertIn("persist-credentials: false", workflow)
         actions = re.findall(r"uses: (\S+)", workflow)
-        self.assertEqual(len(actions), 1)
-        self.assertRegex(actions[0], r"@([0-9a-f]{40})$")
+        self.assertEqual(len(actions), 2)
+        for action in actions:
+            self.assertRegex(action, r"@([0-9a-f]{40})$")
+        self.assertIn("39565f41e7743f64b3216106eabf9f7894aaf215", workflow)
+        self.assertIn("scripts/validate-marketplace.py", workflow)
         self.assertNotIn("secrets.", workflow)
 
 

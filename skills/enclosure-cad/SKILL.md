@@ -8,6 +8,9 @@ metadata:
 
 # Enclosure CAD
 
+Read the [project contract](project-contract.json) for required phase links and
+project adapter evidence. Phase links are procedural, not package-install edges.
+
 Use after measured intake and before assembly/verification. Coordinate phase
 order with [enclosure-product-loop](../enclosure-product-loop/SKILL.md).
 

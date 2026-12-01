@@ -8,6 +8,9 @@ metadata:
 
 # Enclosure verification
 
+Read the [project contract](project-contract.json) for required phase links and
+project adapter evidence. Phase links are procedural, not package-install edges.
+
 Verification is a blocking phase of the
 [product loop](../enclosure-product-loop/SKILL.md), not a confident visual summary.
 Read the complete [gate matrix](reference.md) and
