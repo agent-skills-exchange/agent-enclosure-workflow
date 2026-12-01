@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "features": [
+    "guidance"
+  ],
+  "platforms": [
+    {
+      "id": "instruction-only",
+      "os": "any",
+      "distribution": "any",
+      "version": {
+        "scheme": "none",
+        "constraint": ""
+      },
+      "architectures": [
+        "any"
+      ],
+      "applies_to": [
+        "guidance"
+      ],
+      "support": {
+        "status": "declared",
+        "evidence": []
+      }
+    }
+  ],
+  "hosts": [],
+  "software": [],
+  "skills": [
+    {
+      "name": "enclosure-product-loop",
+      "source": "same-repository",
+      "path": "../enclosure-product-loop/SKILL.md",
+      "applies_to": [
+        "guidance"
+      ],
+      "activation": "only when the linked phase is needed"
+    },
+    {
+      "name": "design-share-3d",
+      "source": "same-repository",
+      "path": "../design-share-3d/SKILL.md",
+      "applies_to": [
+        "guidance"
+      ],
+      "activation": "only when the linked phase is needed"
+    }
+  ],
+  "network": [],
+  "credentials": [],
+  "lockfiles": [],
+  "references": [
+    "SKILL.md",
+    "reference.md",
+    "../../docs/adapter-contract.md"
+  ],
+  "project_adapter_contract": {
+    "path": "../../docs/adapter-contract.md",
+    "bundled": false,
+    "required_for": "Any applicable automated geometry, render, physical-check or publication gate; missing implementation/evidence blocks the dependent milestone.",
+    "qualification": "Project must recover source/tests/fixtures, pin actual upstream artifacts, validate compatibility and retain exact-input results. No public install or execution is implied."
+  }
+}

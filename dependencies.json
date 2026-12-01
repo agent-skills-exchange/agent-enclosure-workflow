@@ -1,0 +1,27 @@
+{
+  "format": "agent-skill-collection-v1",
+  "status": "source-index",
+  "skills": {
+    "enclosure-product-loop": {
+      "manifest": "skills/enclosure-product-loop/dependencies.json"
+    },
+    "enclosure-cad": {
+      "manifest": "skills/enclosure-cad/dependencies.json"
+    },
+    "dfm-assembly": {
+      "manifest": "skills/dfm-assembly/dependencies.json"
+    },
+    "enclosure-verify": {
+      "manifest": "skills/enclosure-verify/dependencies.json"
+    },
+    "design-share-3d": {
+      "manifest": "skills/design-share-3d/dependencies.json"
+    }
+  },
+  "development": {
+    "python": ">=3.11",
+    "dependencies": "standard-library-only"
+  },
+  "license": "GPL-3.0-only",
+  "runtime_claim": "Procedural guidance only; project adapters are not bundled or runtime-validated."
+}
