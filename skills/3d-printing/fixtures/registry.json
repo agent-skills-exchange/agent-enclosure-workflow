@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "updated": "synthetic-example",
+  "owned": [
+    {"name": "Example filament", "status": "loaded", "available": true, "quantity": 1}
+  ],
+  "inventorySummary": {
+    "uniqueSkus": 1,
+    "spoolCountKnown": 1,
+    "examplePrinter": {"ams": [{"name": "Example filament"}], "external": {}}
+  },
+  "projectColourMaps": [
+    {"id": "example-project", "colours": [{"ownedBest": "Example filament"}]}
+  ]
+}

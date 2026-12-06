@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAMES = {
     "enclosure-product-loop", "enclosure-cad", "dfm-assembly",
     "enclosure-verify", "design-share-3d",
+    "3d-printing", "bambu-h2c", "removable-lateral-bracing",
 }
 PHASES = {
     "enclosure-product-loop": {"enclosure-cad", "dfm-assembly", "enclosure-verify", "design-share-3d"},
@@ -64,7 +65,9 @@ def validate(root):
             raise ValueError("symlinks are not portable package sources")
         if path.name.startswith(".skillspector-baseline") or path.name == "hansei.md":
             raise ValueError("private baseline/history in package")
-        if path.is_file() and path.suffix in {".md", ".json", ".yml"}:
+        inspect = path.suffix in {".md", ".json", ".yml"} or (
+            path.suffix == '.py' and path.is_relative_to(root/'skills'))
+        if path.is_file() and inspect:
             content = path.read_text(encoding="utf-8")
             if PRIVATE.search(content):
                 raise ValueError("private source marker in package")
@@ -98,11 +101,23 @@ def validate(root):
         if manifest_path != skill.parent / "dependencies.json":
             raise ValueError("manifest owner mismatch")
         manifest = load_json(manifest_path)
-        if manifest["schema_version"] != 1 or manifest["features"] != ["guidance"]:
+        features = ["guidance", "inventory-validation"] if name == "3d-printing" else ["guidance"]
+        if manifest["schema_version"] != 1 or manifest["features"] != features:
             raise ValueError("unsupported runtime claim")
-        for key in ("hosts", "software", "skills", "network", "credentials", "lockfiles"):
+        for key in ("hosts", "skills", "network", "credentials", "lockfiles"):
             if manifest[key]:
                 raise ValueError("unreviewed execution dependency")
+        if name == '3d-printing':
+            software = manifest['software']
+            if (len(software) != 1 or software[0]['id'] != 'python' or
+                    software[0]['kind'] != 'runtime' or
+                    software[0]['version'] != {'scheme': 'pep440', 'constraint': '>=3.11'} or
+                    software[0]['applies_to'] != ['inventory-validation']):
+                raise ValueError('Unexpected helper dependency')
+        elif manifest['software']:
+            raise ValueError('Unreviewed execution dependency')
+        if name not in PHASES:
+            continue  # Only the existing five enclosure phases have phase contracts.
         project_path = skill.parent / "project-contract.json"
         project = load_json(project_path)
         if project["project_adapter_contract"]["bundled"] is not False:
@@ -144,7 +159,7 @@ class PackageTests(unittest.TestCase):
         target.write_text(content.replace(before, after))
 
     def test_complete_package(self):
-        self.assertEqual(validate(self.root), 5)
+        self.assertEqual(validate(self.root), 8)
 
     def test_missing_reference_rejected(self):
         (self.root / "docs/adapter-contract.md").unlink()

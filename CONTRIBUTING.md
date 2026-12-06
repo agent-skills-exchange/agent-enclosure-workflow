@@ -1,6 +1,6 @@
 # Contributing
 
-Keep the five skills independently loadable and optional. Include all retained
+Keep the eight skills independently loadable and optional. Include all retained
 first-party references/scripts/tests/fixtures and declare transitive dependencies.
 Pin selected external implementations upstream; do not vendor upstream skills.
 Use synthetic examples without customer designs, personal identities, host
