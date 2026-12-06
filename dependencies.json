@@ -16,6 +16,15 @@
     },
     "design-share-3d": {
       "manifest": "skills/design-share-3d/dependencies.json"
+    },
+    "3d-printing": {
+      "manifest": "skills/3d-printing/dependencies.json"
+    },
+    "bambu-h2c": {
+      "manifest": "skills/bambu-h2c/dependencies.json"
+    },
+    "removable-lateral-bracing": {
+      "manifest": "skills/removable-lateral-bracing/dependencies.json"
     }
   },
   "development": {
@@ -29,5 +38,5 @@
     }
   },
   "license": "GPL-3.0-only",
-  "runtime_claim": "Procedural guidance only; project adapters are not bundled or runtime-validated."
+  "runtime_claim": "Procedural guidance plus optional offline inventory validation; geometry, slicer and device adapters are not bundled or runtime-validated."
 }
