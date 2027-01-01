@@ -161,6 +161,46 @@ class PackageTests(unittest.TestCase):
     def test_complete_package(self):
         self.assertEqual(validate(self.root), 8)
 
+    def test_serviceable_joint_evidence_and_limits(self):
+        text = ' '.join((self.root / "skills/dfm-assembly/serviceable-joints.md").read_text().split())
+        for phrase in (
+            "Separate support, retention and release",
+            "A locator alone does not resist separation",
+            "the complete path from connector/housing through PCB edges/supports into the base",
+            "A clear sweep alone proves no retention",
+            "independent of the aperture formula",
+            "NOT TESTED, not PASS",
+            "Printed PLA fit is not production-resin fatigue or mould-release evidence",
+            "does not authorise design changes, manufacturing or printing",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+
+    def test_cad_handoff_distinguishes_completeness_render_and_fit(self):
+        text = ' '.join((self.root / "skills/enclosure-cad/cad-handoff.md").read_text().split())
+        for phrase in (
+            "the PCB substrate exactly once",
+            "extract the actual ZIP into a fresh folder",
+            "Check preview and render separately",
+            "BOM-to-model reconciliation",
+            "A missing component must fail the completeness check",
+            "does NOT prove supplier CAD is unavailable",
+            "Fail stale or mismatched inputs",
+            "none proves the others",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+
+    def test_serviceable_joint_reference_is_required(self):
+        (self.root / "skills/dfm-assembly/serviceable-joints.md").unlink()
+        with self.assertRaises(ValueError):
+            validate(self.root)
+
+    def test_cad_handoff_reference_is_required(self):
+        (self.root / "skills/enclosure-cad/cad-handoff.md").unlink()
+        with self.assertRaises(ValueError):
+            validate(self.root)
+
     def test_missing_reference_rejected(self):
         (self.root / "docs/adapter-contract.md").unlink()
         with self.assertRaises(ValueError):

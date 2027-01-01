@@ -32,6 +32,11 @@ Use with [enclosure-cad](../enclosure-cad/SKILL.md) and the
 6. Demonstrate assembly/disassembly paths and tool access. Protect flex cables,
    connector clearances and replaceable parts through the actual operation order.
 
+For reusable enclosure locks or PCB guides/keepers, read
+[serviceable joints](serviceable-joints.md) during the relevant design phase.
+Apply the principles to actual geometry and material; a joint analogy is not
+fit, strength, service-life or mould-release evidence.
+
 Freeze measured geometry and remaining risks before production handoff.
 Lab prints and isotropic simulations establish neither ingress rating, safety
 certification, electromagnetic compliance nor production process capability.

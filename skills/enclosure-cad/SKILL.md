@@ -47,6 +47,10 @@ The package installs neither tool. Pin selected implementations and retain the
 project's exact tool/version/dependency records before repeatable execution.
 Do not import an unnecessarily large assembly merely to eyeball a fit.
 
+When preparing model libraries, populated PCB views or a recipient archive,
+read [CAD handoff and model completeness](cad-handoff.md). Keep preview, render,
+component completeness, fit and physical acceptance distinct.
+
 Use labelled top/side diagrams with axes, key dimensions and assembly paths for
 spatial decisions. Keep beauty solids distinct from actual printable chassis.
 Review print and beauty images, actual mesh evidence and local assembly views
